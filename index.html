@@ -121,7 +121,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">11</span>
+          <span class="site-state-item-count">12</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
@@ -131,7 +131,7 @@
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-count">3</span>
         <span class="site-state-item-name">tags</span>
       </div>
   </nav>
@@ -148,6 +148,181 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://awp-01.github.io/2026/12/07/Non-concentric-capacitance-calculation/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Space boy!">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Space boy's blog">
+      <meta itemprop="description" content="Welcome to my technical blog, where I would share some of my learning and experience in Computational Fluid Dynamics(CFD) and computer knowledge.">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="undefined | Space boy's blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/12/07/Non-concentric-capacitance-calculation/" class="post-title-link" itemprop="url">Non-concentric capacitance calculation</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+      
+
+      <time title="Created: 2026-12-07 17:04:37 / Modified: 17:05:36" itemprop="dateCreated datePublished" datetime="2026-12-07T17:04:37+08:00">2026-12-07</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h2 id="Introduction"><a href="#Introduction" class="headerlink" title="Introduction"></a>Introduction</h2><p>In a recent project, we have to estimate the capacitance measurement error of a concentric cylindrical capacitance probe. The capacitance a concentric probe is calculated as:<br>$$C &#x3D; \frac{2\pi \varepsilon_0 \varepsilon_r L}{\ln(b&#x2F;a)}$$<br>where $\varepsilon_0$ is the dielectric constant for the vacuum and $\varepsilon_r$ is the relative dielectric constant for the fluid. $L$ is the length of the probe. $b$ and $a$ are the outer and inner radius of the capacitance probe, respectively.<br>However, what if the capacitance probe is not made ideally concentric? What is the capacitance of a non-concentric probe? Though there are some studies dealing with this condition, the solving roadmaps are not clear enough or understandable.<br>Here, the author try to walk through the derivation of capacitance of a non-concentric probe and provides an understanding of related concepts involved.  </p>
+<h2 id="Solving-process"><a href="#Solving-process" class="headerlink" title="Solving process"></a>Solving process</h2><h3 id="Conformal-transformation-共形映射、保角变换"><a href="#Conformal-transformation-共形映射、保角变换" class="headerlink" title="Conformal transformation(共形映射、保角变换)"></a>Conformal transformation(共形映射、保角变换)</h3><p>The conformal transformation is a function that <strong>transforms geometry while keeping the angle relationship</strong>. You can imagine a conformal transformation as stretching a rubber sheet drawn with an orthogonal grid: the sheet can be stretched, bent, or scaled, but the originally perpendicular grid lines remain perpendicular after the deformation.<br>The following transformations are all regarded as conformal transformation:  </p>
+<ul>
+<li>linear transformation: $\zeta(z) &#x3D; az +b$  </li>
+<li>power function transformation: $\zeta(z) &#x3D; z^{n}$  </li>
+<li>exponential function transformation: $\zeta(z) &#x3D; e^{z}$   </li>
+<li>logarithmic function transformation: $\zeta(z) &#x3D; \ln(z)$  </li>
+<li>fractional linear transformation: $\zeta(z) &#x3D; \frac{az + b}{cz + d} (ad - bc \neq 0)$</li>
+</ul>
+<h3 id="Transformation-roadmap"><a href="#Transformation-roadmap" class="headerlink" title="Transformation roadmap"></a>Transformation roadmap</h3><p><strong>We will transform the non-concentric geometry into a concentric space</strong>. Then we can use the concentric capacitance calculation relationship. Furthermore, this concentric function can be transformed into parallel planes. The transformation roadmap is shown below.<br><img src="/images/fig/roadmap.png" alt="transformation_roadmap">  </p>
+<ol>
+<li><p>Parallel plane capacitance<br>As it is well known, the capacitance between parallel planes is<br>$$C &#x3D; \frac{Q}{U} &#x3D; \frac{\varepsilon_0 A}{d}$$</p>
+</li>
+<li><p>Concentric capacitance<br>We can suppose the inner and outer radius of concentric probes are $R_1$ and $R_2$. Using the logarithmic transformation, the circular geometry is transformed into a $r-\theta$ space. This is similar to a polar coordinate system. The transformed complex $u-v$ space is shown below. The $u$ coordinates correspond to the logarithmic value of the radius while the $v$ coordinates correspond to the phase angle($\theta$) of any position on the cylindrical probe. The logarithmic transformation is expressed and shown below.<br>$$\zeta &#x3D; \ln(z) &#x3D; \ln |z| + i \arg z$$<br><img src="/images/fig/logarithmic_transformation.png" alt="logarithmic_transformation"><br>After this transformation, the inner cylindrical probe radius is represented by the line $\ln R_1$ with the circle angle of $v &#x3D; 2\pi$. Similarly, the outer cylindrical probe is represented by the line $\ln R_2$.<br>According to the parallel plane relationship, the capacitance is calculated as<br>$$C &#x3D; \frac{\varepsilon_0 2\pi}{\ln R_2 - ln R_1} &#x3D; \frac{2\pi \varepsilon_0}{\ln(R_2 &#x2F; R_1)}$$</p>
+</li>
+<li><p>Non-concentric capacitance<br>We suppose that the distance between the two probes is $L$. The origin is set that of the outer probe, as shown below.<br><img src="/images/fig/non-concentric_coordinate.png" alt="non-concentric_configuration"><br>Next, we need to transform the non-concentric probe pair into a concentric one. This is achieved by the fractional linear transformation:<br>$$\zeta(z) &#x3D; \frac{z - x_1}{z - x_2}$$<br><strong>The fractional linear transformation is a combination of transfer, stretch and inversion, which keeps a circle remaining as a circle. This makes it convenient to transform the non-concentric circles into concentric ones</strong>.<br>First, we make the $R_2$ circle concentrate on the origin.<br>For any point on this circle, $|z|&#x3D;R_2$.<br>Suppose $s &#x3D; z + \bar{z} &#x3D; 2\Re{(z)}$,<br>Then the transformed circle radius is expressed as:<br>$|\zeta|^2 &#x3D; \frac{|z - x_1|^2}{|z - x_2|^2} &#x3D; \frac{R_2^2 - x_1 s + x_1^2}{R_2^2 - x_2 s + x_2^2}$<br>This circle is concentrated on the origin. <strong>Therefore $|\zeta|^2 \equiv \rho^2$ should be a constant which does not change with $z$ or $s$</strong>. To make the above equation irrelevant with $s$, the coefficient of $s$ should be 0.<br>$R_2^2 - x_1 s + x_1^2 &#x3D; \rho^2 (R_2^2 - x_2 s + x_2^2)$<br>Therefore we have $\rho^2 &#x3D; x_1 &#x2F; x_2$.<br>Further simplify the above relation with $\rho^2$<br>$R_2^2 + x_1^2 &#x3D; \frac{x_1}{x_2}(R_2^2 + x_2^2)$<br>$(R_2^2 - x_1x_2)(x_2 - x_1) &#x3D; 0$<br>Since $x_1 \neq x_2$, they must satisfy $x_1 x_2 &#x3D; R_2^2$.<br>Similarly, we make the inner probe concentrate on the origin.<br>For any point on the inner probe, it satisfies $|z - L| &#x3D; R_1$.<br>We next do some linear coordinate transformation. Suppose $w &#x3D; z - L$, $u_1 &#x3D; x_1 - L$ and $u_2 &#x3D; x_2 - L$, then $|w| &#x3D; R_1$ and $\zeta &#x3D; \frac{w - u_1}{w - u_2}$. This is similar to the previous circle relation and we have<br>$u_1 u_2 &#x3D; R_1^2$<br>$(x_1 - L)(x_2 - L) &#x3D; R_1^2$<br>This is the 2nd function to solve for $x_1$ and $x_2$. We can also directly get this relation without linear transformation. However, $z\bar{z}$ will not be a constant. The solution process will be a bit more complex.<br>Therefore, $x_1$ and $x_2$ have to satisfy the two relations:<br>$$x_1 x_2 &#x3D; R_2^2$$ $$(x_1 - L)(x_2 - L) &#x3D; R_1^2$$<br>Next, let’s choose 2 points on the inner and outer probes.<br>The first one is $z &#x3D; -R_2$ and the transformed radius would be<br>$$R_2’ &#x3D; \frac{-R_2 - x_1}{-R_2 - x_2} &#x3D; \frac{R_2 + x_1}{R_2 + x_2}$$<br>The second one is $z &#x3D; L + R_1$ and the transformed radius would be<br>$$R_1’ &#x3D; \frac{R_1 + L - x_1}{R_1 + L - x_2}$$<br>Solve for $x_1$ and $x_2$ and use $R_1’$ and $R_2’$, the capacitance of non-concentric probes can be obtained. <strong>Here are some tricks in this process and we present them in detail</strong>. Actually we can eliminate $x_1$ and $x_2$ and directly obtain the ratio $R_2’&#x2F;R_1’$.<br>Suppose $a &#x3D; x_1 &#x2F; R_2$, $b &#x3D; (x_1 - L) &#x2F; R_1$. Combine with the two equations of $x_1$ and $x_2$, we have<br>$$\frac{x_2}{R_2} &#x3D; \frac{1}{a}$$ $$\frac{x_2 - L}{R_1} &#x3D; \frac{1}{b}$$<br>From these relationship, we have<br>$$|R_1’| &#x3D;|\frac{L + R_1 - x_1}{L + R_1 - x_2}| &#x3D; |b|$$ $$|R_2’| &#x3D; |\frac{R_2 + x_1}{R_2 + x_2}| &#x3D; |a|$$<br>From the identity $x_1 - (x_1 -L) &#x3D; L$, we have $R_2 a - R_1 b &#x3D; L$.<br>From the identity $x_2 - (x_2 -L) &#x3D; L$, we have $R_2 &#x2F; a - R_1 &#x2F; b &#x3D; L$.<br>Therefore<br>$$\frac{a}{b} + \frac{b}{a} &#x3D; \frac{R_1^2 + R_2^2 - L^2}{R_1 R_2}$$<br>Suppose $\lambda &#x3D; R_2’ &#x2F; R_1’ &gt; 1$, then $\lambda + \frac{1}{\lambda} &#x3D; \frac{R_1^2 + R_2^2 - L^2}{R_1 R_2} &#x3D; 2k$<br>The $\lambda$ satisfies quadratic equation:<br>$$\lambda^2 -2k\lambda + 1 &#x3D; 0$$<br>Therefore we have $\lambda &#x3D; k + \sqrt{k^2 - 1}$.<br><strong>Up to now</strong>, we can get the capacitance relation using the concentric form:<br>$$C &#x3D; \frac{\varepsilon_0 2\pi}{\ln(\lambda)} &#x3D; \frac{\varepsilon_0 2\pi}{\ln(\frac{R_1^2 + R_2^2 - L^2}{2R_1 R_2}+\sqrt{(\frac{R_1^2 + R_2^2 - L^2}{2R_1 R_2})^2-1})}$$<br><strong>This is the result many studies present in literature</strong>. The solving process for $x_1$ and $x_2$ is similar to the electrical axis method.</p>
+</li>
+</ol>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://awp-01.github.io/2026/11/02/hello-world/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Space boy!">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Space boy's blog">
+      <meta itemprop="description" content="Welcome to my technical blog, where I would share some of my learning and experience in Computational Fluid Dynamics(CFD) and computer knowledge.">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="undefined | Space boy's blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/02/hello-world/" class="post-title-link" itemprop="url">Hello World</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-11-02 15:59:59" itemprop="dateCreated datePublished" datetime="2026-11-02T15:59:59+08:00">2026-11-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2023-08-08 00:29:01" itemprop="dateModified" datetime="2023-08-08T00:29:01+08:00">2023-08-08</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>Welcome to <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a target="_blank" rel="noopener" href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
+<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/writing.html">Writing</a></p>
+<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/server.html">Server</a></p>
+<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/generating.html">Generating</a></p>
+<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -272,7 +447,7 @@
       <span class="post-meta-item-text">Posted on</span>
       
 
-      <time title="Created: 2025-07-14 09:49:53 / Modified: 10:44:22" itemprop="dateCreated datePublished" datetime="2025-07-14T09:49:53+08:00">2025-07-14</time>
+      <time title="Created: 2025-07-14 09:49:53 / Modified: 10:44:35" itemprop="dateCreated datePublished" datetime="2025-07-14T09:49:53+08:00">2025-07-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -835,7 +1010,7 @@
       <span class="post-meta-item-text">Posted on</span>
       
 
-      <time title="Created: 2023-12-27 16:42:38 / Modified: 17:18:51" itemprop="dateCreated datePublished" datetime="2023-12-27T16:42:38+08:00">2023-12-27</time>
+      <time title="Created: 2023-12-27 16:42:38 / Modified: 17:31:29" itemprop="dateCreated datePublished" datetime="2023-12-27T16:42:38+08:00">2023-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -882,189 +1057,6 @@ set expandtab
 
 
 
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://awp-01.github.io/2023/12/20/Convert-ppm-to-mp4-using-ffmpeg/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Space boy!">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Space boy's blog">
-      <meta itemprop="description" content="Welcome to my technical blog, where I would share some of my learning and experience in Computational Fluid Dynamics(CFD) and computer knowledge.">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="undefined | Space boy's blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2023/12/20/Convert-ppm-to-mp4-using-ffmpeg/" class="post-title-link" itemprop="url">Convert ppm to mp4 using ffmpeg</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-      
-
-      <time title="Created: 2023-12-20 22:11:43 / Modified: 23:47:56" itemprop="dateCreated datePublished" datetime="2023-12-20T22:11:43+08:00">2023-12-20</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">In</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/basilisk/" itemprop="url" rel="index"><span itemprop="name">basilisk</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="Description"><a href="#Description" class="headerlink" title="Description:"></a>Description:</h1><p>I use a supercomputer to generate PPM(Portable Pixmap Format) high resolution image flows for simulation results. Convert it to a mp4 movie is desirable because the mp4 file is small and plays automatically when opened. ffmpeg is a very powerful tool to convert image&#x2F;video format, but its commad parameters are very cumbersome. Here is the ffmpeg command to generate the mp4 file.</p>
-<h1 id="Command"><a href="#Command" class="headerlink" title="Command"></a>Command</h1><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -f(convert format) image2pipe(ppm figures to stream pipe) -vcodec(the decoder) ppm -i(input file) movie.mp4.ppm -vf(the video format) <span class="string">&quot;scale=1024(don&#x27;t be too large):-1(keep the aspect ratio), format=yuv420p(a color scheme different from RGB)&quot;</span> movie.mp4(the destination file)  </span><br></pre></td></tr></table></figure>
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://awp-01.github.io/2023/12/19/Install-older-version-Basilisk-from-source/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Space boy!">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Space boy's blog">
-      <meta itemprop="description" content="Welcome to my technical blog, where I would share some of my learning and experience in Computational Fluid Dynamics(CFD) and computer knowledge.">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="undefined | Space boy's blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2023/12/19/Install-older-version-Basilisk-from-source/" class="post-title-link" itemprop="url">Install older version Basilisk from source</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2023-12-19 18:26:02" itemprop="dateCreated datePublished" datetime="2023-12-19T18:26:02+08:00">2023-12-19</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2023-12-20 20:53:25" itemprop="dateModified" datetime="2023-12-20T20:53:25+08:00">2023-12-20</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">In</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/basilisk/" itemprop="url" rel="index"><span itemprop="name">basilisk</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="Description"><a href="#Description" class="headerlink" title="Description:"></a>Description:</h1><p>Since the opensource CFD software Basilisk has been updated to a stage that possesses so many new features, a new learner should follow the offical website and use the new version. However, if you have used Basilisk for a while and want to keep consistency of the software version, like me, this post may help because the installation guide may change with the software updates. This post shows how to install an older version of the software and relating packages such as the gl libary. This is a short summary of the old offical installation guide.</p>
-<h1 id="Installation-and-compilation-of-Basilisk"><a href="#Installation-and-compilation-of-Basilisk" class="headerlink" title="Installation and compilation of Basilisk"></a>Installation and compilation of Basilisk</h1><ul>
-<li>Firstly, we download the source code and extract the files.<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">wget http://basilisk.fr/basilisk/basilisk.tar.gz</span><br><span class="line">tar xzf basilisk.tar.gz</span><br></pre></td></tr></table></figure></li>
-<li>Next, we compile the source code with gcc(a C99-compliant compiler) and make utility.<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> basilisk/src</span><br><span class="line"><span class="built_in">export</span> BASILISK=<span class="variable">$PWD</span></span><br><span class="line"><span class="built_in">export</span> PATH=<span class="variable">$PATH</span>:<span class="variable">$PWD</span></span><br><span class="line"><span class="built_in">ln</span> -s config.gcc config  <span class="comment">#create a link config to the file config.gcc in the current directory.</span></span><br><span class="line">make -k  <span class="comment">#(--keep-going) Continue as much as possible after an error.</span></span><br><span class="line">make</span><br></pre></td></tr></table></figure></li>
-<li>Next, we add the installation directory to the environment variables in <code>$HOME/.bashrc</code><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> basilisk/src</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;export BASILISK=<span class="variable">$PWD</span>&quot;</span> &gt;&gt; ~/.bashrc</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;export PATH=\$PATH:<span class="variable">$BASILISK</span>&quot;</span> &gt;&gt; ~/.bashrc</span><br></pre></td></tr></table></figure>
-Don’t forget to <code>source ~/.bashrc</code> to make the variables work.</li>
-<li>If we see the complier information after typing <code>qcc --version</code>, the Basilisk software is installed and compiled correctly. For example,<br><img src="/images/fig/successful_installation_basilisk.png" alt="success"></li>
-</ul>
-<h1 id="Installation-and-compilation-of-bview"><a href="#Installation-and-compilation-of-bview" class="headerlink" title="Installation and compilation of bview"></a>Installation and compilation of bview</h1><p>The latest Basilisk uses jview and the default web browser to post-process results, however, it is not very convinent to connect to the Basilisk server all the time for many users like me. I would like to use the old bview instead. Here is how to install the libraries related to bview.</p>
-<ul>
-<li>Firstly, we install the gl related libraries<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get install libglu1-mesa-dev libosmesa6-dev</span><br></pre></td></tr></table></figure></li>
-<li>Next, go to the gl directory and compile the files<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> <span class="variable">$BASILISK</span>/gl</span><br><span class="line">make libglutils.a libfb_osmesa.a  <span class="comment">#The .a files are the target files by make according to the Makefile.</span></span><br></pre></td></tr></table></figure></li>
-<li>If a graphics card is available on the computer, we can install the related libraries<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get install libglu1-mesa-dev libglew-dev libgl1-mesa-dev</span><br><span class="line"><span class="built_in">cd</span> <span class="variable">$BASILISK</span>/gl</span><br><span class="line">make libglutils.a libfb_glx.a</span><br></pre></td></tr></table></figure></li>
-</ul>
-<h1 id="Some-additional-information"><a href="#Some-additional-information" class="headerlink" title="Some additional information"></a>Some additional information</h1><h2 id="Standalone-installation"><a href="#Standalone-installation" class="headerlink" title="Standalone installation"></a>Standalone installation</h2><p>The libraries are independent from Basilisk and can be installed separately. This is useful for example when running on supercomputers which do not have Basilisk installed.  </p>
-<ul>
-<li>On the local system(eg: personal computer)<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> <span class="variable">$BASILISK</span></span><br><span class="line">tar czvf gl.tgz gl</span><br><span class="line">scp gl.tgz login@supercomputer.org:</span><br></pre></td></tr></table></figure></li>
-<li>On the remote machine<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">tar xzvf gl.tgz</span><br><span class="line"><span class="built_in">cd</span> gl</span><br><span class="line">make clean</span><br></pre></td></tr></table></figure>
-and then follow the installation instructions above.</li>
-</ul>
-<h2 id="Installing-OSMesa-GLU-from-source"><a href="#Installing-OSMesa-GLU-from-source" class="headerlink" title="Installing OSMesa&#x2F;GLU from source"></a>Installing OSMesa&#x2F;GLU from source</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">wget http://basilisk.fr/src/gl/mesa-17.2.4.tar.gz</span><br><span class="line">tar xzvf mesa-17.2.4.tar.gz</span><br><span class="line"><span class="built_in">cd</span> mesa-17.2.4</span><br><span class="line">./configure --prefix=/home/popinet/local --enable-osmesa \</span><br><span class="line">--with-gallium-drivers=swrast \</span><br><span class="line">--disable-driglx-direct --disable-dri --disable-gbm --disable-egl</span><br><span class="line">make</span><br><span class="line">make install</span><br><span class="line">wget http://basilisk.fr/src/gl/glu-9.0.0.tar.gz</span><br><span class="line">tar xzvf glu-9.0.0.tar.gz</span><br><span class="line"><span class="built_in">cd</span> glu-9.0.0</span><br><span class="line">make</span><br><span class="line">make install</span><br></pre></td></tr></table></figure>
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
   <nav class="pagination">
     <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" title="Next page" aria-label="Next page" href="/page/2/"><i class="fa fa-angle-right"></i></a>
   </nav>
@@ -1077,7 +1069,7 @@ and then follow the installation instructions above.</li>
 
   <div class="copyright">
     &copy; 
-    <span itemprop="copyrightYear">2025</span>
+    <span itemprop="copyrightYear">2026</span>
     <span class="with-love">
       <i class="fa fa-heart"></i>
     </span>
